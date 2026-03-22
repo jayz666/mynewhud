@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle HUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hud-root" class="hidden">
+    
+    
+    
+    <div id="car-hud" class="hud hud-car hidden">
+      <div id="car-style-digital" class="car-style car-style-digital">
+        <div class="car-digital-shell">
+          <div class="car-digital-header">
+            <div class="car-digital-temp"><span id="car-digital-temp">18.5</span>°C</div>
+            <div class="car-digital-time" id="car-digital-time">09:23</div>
+          </div>
+
+          <div class="car-digital-dial left">
+            <div class="dial-ring dial-ring-rpm"></div>
+            <div class="dial-needle dial-needle-rpm" id="car-rpm-needle"></div>
+            <div class="dial-center-label">RPM</div>
+            <div class="dial-redline"></div>
+            <div class="dial-mark dial-mark-rpm">0 1 2 3 4 5 6 7 8</div>
+          </div>
+
+          <div class="car-digital-center">
+            <div class="car-digital-glow"></div>
+            <div class="car-digital-speed" id="car-speed">50</div>
+            <div class="car-digital-unit" id="car-unit">MPH</div>
+            <div class="car-digital-kmh"><span id="car-speed-kmh">80</span> KM/H</div>
+          </div>
+
+          <div class="car-digital-dial right">
+            <div class="dial-ring dial-ring-power"></div>
+            <div class="dial-needle dial-needle-power" id="car-power-needle"></div>
+            <div class="dial-center-eq">DRIVE</div>
+            <div class="dial-mark dial-mark-power">% POWER</div>
+          </div>
+
+          <div class="car-digital-footer">
+            <div class="car-digital-fuel">FUEL <span id="car-fuel">68</span>%</div>
+            <div class="car-digital-gear">GEAR <span id="car-gear">D</span></div>
+            <div class="car-digital-engine">ENG <span id="car-engine">97</span>%</div>
+            <div class="car-digital-belt">BELT <span id="car-belt">OFF</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="car-style-race" class="car-style car-style-race hidden">
+        <div class="dash-top-dots">
+          <span class="dot g"></span><span class="dot g"></span><span class="dot g"></span>
+          <span class="dot r"></span><span class="dot r"></span><span class="dot r"></span><span class="dot r"></span>
+          <span class="dot p"></span><span class="dot p"></span><span class="dot p"></span>
+        </div>
+
+        <div class="dash-side-lights left">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="dash-side-lights right">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="dash-body">
+          <div class="dash-row top">
+            <div class="dash-card small">
+              <div class="dash-label">MODE</div>
+              <div class="dash-value" id="car-race-mode">SPORT</div>
+            </div>
+            <div class="dash-card timer amber">
+              <div class="dash-label">GEAR</div>
+              <div class="dash-value mono" id="car-race-gear-top">D</div>
+            </div>
+            <div class="dash-card timer cyan">
+              <div class="dash-label">UNIT</div>
+              <div class="dash-value mono" id="car-race-unit">MPH</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-card">
+              <div class="dash-label">FUEL</div>
+              <div class="dash-value" id="car-race-fuel">33%</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-label">SPEED</div>
+              <div class="dash-value" id="car-race-speed">286</div>
+            </div>
+
+            <div class="dash-center">
+              <div class="dash-gear" id="car-race-gear">8</div>
+              <div class="dash-label center-label">GEAR</div>
+            </div>
+
+            <div class="dash-card wide cyan">
+              <div class="dash-label">ENGINE</div>
+              <div class="dash-value mono"><span id="car-race-engine">97</span>%</div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-label">BODY</div>
+              <div class="dash-value" id="car-race-body">93</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-label">BELT</div>
+              <div class="dash-value" id="car-race-belt">OFF</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-label">RPM</div>
+              <div class="dash-value" id="car-race-rpm">9008</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-label">TEMP</div>
+              <div class="dash-value" id="car-race-temp">90</div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-label">ABS</div>
+              <div class="dash-value" id="car-race-abs">ON</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-label">TC</div>
+              <div class="dash-value" id="car-race-tc">4</div>
+            </div>
+            <div class="dash-card accent">
+              <div class="dash-label">MAP</div>
+              <div class="dash-value">SPORT</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-label">FUEL USE</div>
+              <div class="dash-value" id="car-race-fueluse">6.7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="car-style-classic" class="car-style car-style-classic hidden">
+        <div class="car-classic-shell">
+          <div class="classic-small-gauge left">
+            <div class="classic-small-needle" id="car-classic-fuel-needle"></div>
+            <div class="classic-small-label">FUEL</div>
+          </div>
+
+          <div class="classic-main-gauge classic-speed">
+            <div class="classic-ring"></div>
+            <div class="classic-needle" id="car-classic-speed-needle"></div>
+            <div class="classic-center-text">
+              <div class="classic-center-val" id="car-classic-speed">0</div>
+              <div class="classic-center-unit" id="car-classic-unit">MPH</div>
+            </div>
+          </div>
+
+          <div class="classic-main-gauge classic-rpm">
+            <div class="classic-ring"></div>
+            <div class="classic-red-zone"></div>
+            <div class="classic-needle" id="car-classic-rpm-needle"></div>
+            <div class="classic-center-text">
+              <div class="classic-center-val" id="car-classic-gear">D</div>
+              <div class="classic-center-unit">GEAR</div>
+            </div>
+          </div>
+
+          <div class="classic-small-gauge right">
+            <div class="classic-small-needle" id="car-classic-temp-needle"></div>
+            <div class="classic-small-label">TEMP</div>
+          </div>
+
+          <div class="classic-bottom">
+            <div>ENG <span id="car-classic-engine">97</span>%</div>
+            <div>BODY <span id="car-classic-body">96</span>%</div>
+            <div>BELT <span id="car-classic-belt">OFF</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="bike-hud" class="hud hud-bike hidden">
+      <div class="bike-dash-shell">
+        <div class="bike-shiftlights">
+          <span class="sl a"></span><span class="sl a"></span><span class="sl a"></span><span class="sl a"></span>
+          <span class="sl b"></span><span class="sl b"></span><span class="sl c"></span><span class="sl c"></span>
+        </div>
+
+        
+        <div class="bike-rpm-arc">
+          <div class="bike-rpm-track"></div>
+          <div class="bike-rpm-fill" id="bike-rpm-fill"></div>
+          <div class="bike-rpm-numbers">
+            <span>1</span><span>4</span><span>7</span><span>10</span><span>13</span><span>15</span>
+          </div>
+          <div class="bike-rpm-label">RPM x1000</div>
+        </div>
+
+        <div class="bike-dash-center">
+          <div class="bike-gear-big" id="bike-gear">4</div>
+          <div class="bike-gear-label">GEAR</div>
+        </div>
+
+        <div class="bike-speed-block">
+          <div class="bike-speed-main" id="bike-speed">143</div>
+          <div class="bike-speed-units">
+            <span id="bike-unit-primary">MPH</span>
+            <span class="sep">/</span>
+            <span id="bike-unit-secondary">KMH</span>
+          </div>
+          <div class="bike-speed-secondary"><span id="bike-speed-secondary">230</span></div>
+        </div>
+
+        <div class="bike-side-stats">
+          <div class="bike-stat-card">
+            <div class="lbl">TEMP</div>
+            <div class="val"><span id="bike-temp">79</span>°C</div>
+          </div>
+          <div class="bike-stat-card">
+            <div class="lbl">LEAN</div>
+            <div class="val"><span id="bike-lean">12</span>°</div>
+          </div>
+        </div>
+
+        <div class="bike-bottom-bar">
+          <div class="bike-bottom-item">MAP <span>TRACK</span></div>
+          <div class="bike-bottom-item">TC <span id="bike-tc">4</span></div>
+          <div class="bike-bottom-item">ABS <span id="bike-abs">ON</span></div>
+          <div class="bike-bottom-item">FUEL <span id="bike-fuel">38</span>%</div>
+          <div class="bike-bottom-item">BODY <span id="bike-body">93</span>%</div>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="air-hud" class="hud hud-air hidden">
+      <div class="air-topbar">
+        <div class="top-item"><div class="top-label">IAS</div><div class="top-value"><span id="air-top-speed">130</span> <span class="top-unit" id="air-top-unit">KTS</span></div></div>
+        <div class="top-item"><div class="top-label">HDG</div><div class="top-value"><span id="air-top-heading">120</span>°</div></div>
+        <div class="top-item"><div class="top-label">ALT</div><div class="top-value"><span id="air-top-altitude">368</span> m</div></div>
+      </div>
+
+      <div class="air-arc air-arc-top">
+        <div class="arc-tick arc-tick-a"></div>
+        <div class="arc-tick arc-tick-b"></div>
+        <div class="arc-tick arc-tick-c"></div>
+        <div class="arc-tick arc-tick-d"></div>
+        <div class="arc-center-readout">
+          <div class="arc-caption">AIRSPEED</div>
+          <div class="arc-main"><span id="air-speed-main">130</span></div>
+          <div class="arc-unit" id="air-speed-unit">KTS</div>
+        </div>
+      </div>
+
+      <div class="air-left-climb">
+        <div class="climb-mini">
+          <div class="mini-label">V/S</div>
+          <div class="mini-value"><span id="air-vs">+0.3</span></div>
+        </div>
+        <div class="gauge gauge-left">
+          <div class="gauge-ring"></div>
+          <div class="gauge-inner">
+            <div class="gauge-title">ALTITUDE</div>
+            <div class="gauge-value"><span id="air-altitude-main">638</span></div>
+            <div class="gauge-sub">m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="air-center-stack">
+        <div class="attitude-box"><div class="air-sweep"></div>
+          <div class="pitch-ladder">
+            <div class="ladder l1"></div><div class="ladder l2"></div><div class="ladder l3"></div><div class="ladder l4"></div><div class="ladder l5"></div>
+          </div>
+          <div class="horizon-line"></div>
+          <div class="center-marker"></div>
+        </div>
+        <div class="air-heading-rose">
+          <div class="rose-pointer"></div>
+          <div class="rose-value"><span id="air-heading-rose">120</span>°</div>
+        </div>
+      </div>
+
+      <div class="air-right-engine">
+        <div class="gauge gauge-right">
+          <div class="gauge-ring-green"></div>
+          <div class="gauge-inner">
+            <div class="gauge-title">POWER</div>
+            <div class="gauge-value"><span id="air-power">100</span></div>
+            <div class="gauge-sub">%</div>
+          </div>
+        </div>
+        <div class="gauge gauge-small">
+          <div class="gauge-ring-small"></div>
+          <div class="gauge-inner">
+            <div class="gauge-title">RPM</div>
+            <div class="gauge-value small"><span id="air-rpm">100</span></div>
+            <div class="gauge-sub">%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="air-bottom-row">
+        <div class="nav-chip active">NAV</div>
+        <div class="radio-card"><div class="radio-label">ACTIVE</div><div class="radio-value">124.600</div></div>
+        <div class="data-pods">
+          <div class="data-pod"><div class="pod-top">TEMP</div><div class="pod-val"><span id="air-temp">90</span>°</div></div>
+          <div class="data-pod"><div class="pod-top">FUEL</div><div class="pod-val"><span id="air-fuel-pod">63</span>%</div></div>
+          <div class="data-pod"><div class="pod-top">AMPS</div><div class="pod-val"><span id="air-amps">13.1</span></div></div>
+          <div class="data-pod"><div class="pod-top">VOLTS</div><div class="pod-val"><span id="air-volts">12</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="admin-panel hidden">
+    <div class="admin-card">
+      <div class="admin-header">
+        <div>
+          <h2>HUD Admin</h2>
+          <p>Live tuning for car, bike and aircraft HUDs</p>
+        </div>
+        <button id="close-admin" class="admin-close">✕</button>
+      </div>
+
+      <div class="admin-grid">
+        <div class="control">
+          <label>Global scale <span id="globalScaleValue"></span></label>
+          <input id="globalScale" type="range" min="0.25" max="1.5" step="0.01">
+        </div>
+        <div class="control">
+          <label>Global X <span id="globalXValue"></span></label>
+          <input id="globalX" type="range" min="-500" max="500" step="1">
+        </div>
+        <div class="control">
+          <label>Global Y <span id="globalYValue"></span></label>
+          <input id="globalY" type="range" min="-300" max="300" step="1">
+        </div>
+        <div class="control">
+          <label>Opacity <span id="globalOpacityValue"></span></label>
+          <input id="globalOpacity" type="range" min="0.2" max="1" step="0.01">
+        </div>
+
+        <div class="control">
+          <label>Car scale <span id="carScaleValue"></span></label>
+          <input id="carScale" type="range" min="0.5" max="2" step="0.01">
+        </div>
+        <div class="control">
+          <label>Bike scale <span id="bikeScaleValue"></span></label>
+          <input id="bikeScale" type="range" min="0.5" max="2" step="0.01">
+        </div>
+        <div class="control">
+          <label>Air scale <span id="airScaleValue"></span></label>
+          <input id="airScale" type="range" min="0.5" max="2" step="0.01">
+        </div>
+        <div class="control">
+          <label>Glow <span id="glowValue"></span></label>
+          <input id="glow" type="range" min="0" max="2" step="0.01">
+        </div>
+
+        <div class="control">
+          <label>Car color</label>
+          <input id="carColor" type="color">
+        </div>
+        <div class="control">
+          <label>Bike color</label>
+          <input id="bikeColor" type="color">
+        </div>
+        <div class="control">
+          <label>Aircraft color</label>
+          <input id="airColor" type="color">
+        </div>
+
+        <div class="control">
+          <label>Car style</label>
+          <select id="carStyle">
+            <option value="digital">Modern digital</option>
+            <option value="classic">Classic cluster</option>
+            <option value="race">Race dash</option>
+          </select>
+        </div>
+        <div class="control">
+          <label>Bike style</label>
+          <select id="bikeStyle">
+            <option value="esports">Esports race dash</option>
+          </select>
+        </div>
+        <div class="control">
+          <label>Air style</label>
+          <select id="airStyle">
+            <option value="glass">Glass cockpit</option>
+          </select>
+        </div>
+
+        <div class="control toggle-control">
+          <label for="bikeTiltEnabled">Bike tilt</label>
+          <input id="bikeTiltEnabled" type="checkbox">
+        </div>
+        <div class="control toggle-control">
+          <label for="bikeLimiterFlashEnabled">Limiter flash</label>
+          <input id="bikeLimiterFlashEnabled" type="checkbox">
+        </div>
+        <div class="control toggle-control">
+          <label for="bikeShiftPunchEnabled">Shift punch</label>
+          <input id="bikeShiftPunchEnabled" type="checkbox">
+        </div>
+        <div class="control toggle-control">
+          <label for="bikeShakeEnabled">High RPM shake</label>
+          <input id="bikeShakeEnabled" type="checkbox">
+        </div>
+
+        <div class="control">
+          <label>Bike tilt strength <span id="bikeTiltStrengthValue"></span></label>
+          <input id="bikeTiltStrength" type="range" min="0" max="1.5" step="0.01">
+        </div>
+        <div class="control">
+          <label>Bike shake strength <span id="bikeShakeStrengthValue"></span></label>
+          <input id="bikeShakeStrength" type="range" min="0" max="2" step="0.01">
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button id="save-admin" class="btn primary">Apply</button>
+        <button id="reset-admin" class="btn">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
